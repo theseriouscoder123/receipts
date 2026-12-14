@@ -1,0 +1,221 @@
+/*
+ * App-specific layout only. Every colour, space, radius, size and shadow below is
+ * a UX4G token (var(--ux4g-*)). Component styling comes from UX4G classes.
+ * Classes here use the r- prefix so they can never collide with ux4g-*.
+ * scripts/check-ux4g.mjs fails the build on raw hex colours or px font sizes here.
+ */
+
+@layer app {
+  body {
+    background-color: var(--ux4g-bg-neutral-subtle);
+    color: var(--ux4g-text-neutral-primary);
+    font-family: var(--ux4g-font-family-base);
+    line-height: 1.5;
+  }
+
+  /* UX4G typography rule: Devanagari text needs a 1.8 line height. */
+  html[lang='hi'] body,
+  html[lang='mr'] body {
+    line-height: 1.8;
+  }
+
+  .r-header {
+    background-color: var(--ux4g-bg-neutral-elevated);
+    border-bottom: var(--ux4g-border-width-sm) solid var(--ux4g-border-color-neutral-subtle);
+    padding-bottom: var(--ux4g-padding-s);
+  }
+
+  .r-main {
+    padding-block: var(--ux4g-padding-2xl);
+    min-height: 60vh;
+  }
+  .r-main:focus {
+    outline: none;
+  }
+
+  .r-brand {
+    color: inherit;
+    text-decoration: none;
+  }
+  .r-logo-paper {
+    fill: var(--ux4g-bg-neutral-elevated);
+    stroke: var(--ux4g-bg-primary-strong);
+    stroke-width: 2.5;
+  }
+  .r-logo-lines {
+    stroke: var(--ux4g-bg-primary-strong);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .r-logo-seal {
+    fill: var(--ux4g-bg-success-strong);
+  }
+  .r-logo-tick {
+    stroke: var(--ux4g-text-white);
+    stroke-width: 2.2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .r-navlink {
+    color: var(--ux4g-text-neutral-secondary);
+    text-decoration: none;
+    padding: var(--ux4g-padding-xs) var(--ux4g-padding-s);
+    border-radius: var(--ux4g-radius-md);
+  }
+  .r-navlink:hover {
+    color: var(--ux4g-text-brand-primary-default);
+    background-color: var(--ux4g-bg-primary-subtle);
+  }
+  .r-navlink.r-active {
+    color: var(--ux4g-text-brand-primary-default);
+    background-color: var(--ux4g-bg-primary-soft);
+  }
+  .r-navlink:focus-visible,
+  .r-brand:focus-visible {
+    outline: var(--ux4g-border-width-md) solid var(--ux4g-border-color-neutral-focus);
+    outline-offset: var(--ux4g-space-1);
+  }
+
+  .r-measure {
+    max-width: 45rem; /* UX4G: 50–90 characters per line, ~720px */
+  }
+  .r-block {
+    display: block;
+  }
+  .r-contents {
+    display: contents;
+  }
+
+  .r-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .r-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: var(--ux4g-fs-12);
+    line-height: var(--ux4g-lh-18);
+    overflow-wrap: anywhere;
+  }
+
+  .r-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .r-step-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--ux4g-radius-full);
+    background-color: var(--ux4g-bg-primary-soft);
+    color: var(--ux4g-text-brand-primary-default);
+  }
+  .r-step-badge.r-danger {
+    background-color: var(--ux4g-bg-error-soft);
+    color: var(--ux4g-text-error-default);
+  }
+
+  .r-dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--ux4g-space-2) var(--ux4g-space-5);
+    margin: 0;
+    align-items: baseline;
+  }
+  .r-dl dd {
+    margin: 0;
+    min-width: 0;
+  }
+  .r-dl-compact {
+    gap: var(--ux4g-space-1) var(--ux4g-space-3);
+  }
+
+  .r-qr {
+    display: block;
+    width: 100%;
+    max-width: 15rem;
+    aspect-ratio: 1;
+    border: var(--ux4g-border-width-sm) solid var(--ux4g-border-color-neutral-subtle);
+    border-radius: var(--ux4g-radius-md);
+    background-color: var(--ux4g-text-white); /* QR codes need a light quiet zone in both themes */
+    image-rendering: pixelated;
+    margin-bottom: var(--ux4g-space-4);
+  }
+
+  .r-checklist,
+  .r-bullets {
+    display: grid;
+    gap: var(--ux4g-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .r-bullets {
+    list-style: disc;
+    padding-left: var(--ux4g-space-5);
+    gap: var(--ux4g-space-1);
+  }
+
+  .r-langselect {
+    padding-inline-end: var(--ux4g-padding-s);
+  }
+  .r-langselect option {
+    color: var(--ux4g-text-neutral-primary);
+    background-color: var(--ux4g-bg-neutral-elevated);
+  }
+
+  /* Icon sizes on the UX4G type scale (UX4G default slot is 24px) */
+  .ux4g-icon-outlined.r-icon-20 {
+    font-size: var(--ux4g-fs-20);
+    width: var(--ux4g-fs-20);
+    height: var(--ux4g-fs-20);
+  }
+  .ux4g-icon-outlined.r-icon-24 {
+    font-size: var(--ux4g-fs-24);
+    width: var(--ux4g-fs-24);
+    height: var(--ux4g-fs-24);
+  }
+  .ux4g-icon-outlined.r-icon-32 {
+    font-size: var(--ux4g-fs-32);
+    width: var(--ux4g-fs-32);
+    height: var(--ux4g-fs-32);
+  }
+
+  .r-alert-stack .ux4g-alert-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ux4g-space-1);
+  }
+
+  .r-navlinks {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: thin;
+  }
+  @media (max-width: 62rem) {
+    .r-navlinks {
+      width: 100%;
+    }
+  }
+
+  .r-search {
+    min-width: min(100%, 20rem);
+  }
+  .r-summary {
+    cursor: pointer;
+  }
+}
