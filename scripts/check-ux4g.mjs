@@ -34,7 +34,7 @@ let used = 0;
 for (const f of files) {
   const src = readFileSync(f, 'utf8');
   const rel = relative(root, f);
-  const code = src.replace(/'ux4g-web-components[^']*'/g, '');
+  const code = src.replace(/'ux4g-web-components[^']*'/g, '').replace(/@layer [^{]*\{/g, '{');
   for (const m of code.matchAll(/(--)?\bux4g-[A-Za-z0-9_-]+/g)) {
     used++;
     const name = m[0].replace(/-$/, '');
@@ -42,7 +42,13 @@ for (const f of files) {
       if (!tokens.has(name)) errors.push(`${rel}: unknown UX4G token "${name}"`);
     } else if (!known.has(name)) errors.push(`${rel}: unknown UX4G class "${name}"`);
   }
-  if (f.endsWith('.css')) {
+  if (f.endsWith('theme.css')) {
+    const body = src.replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const line of body.split('\n')) {
+      if (/#[0-9a-fA-F]{3,8}\b/.test(line) && !/^\s*--ux4g-color-(primary|neutral)-\d+:\s*#[0-9a-fA-F]{6};\s*$/.test(line))
+        errors.push(`${rel}: theme may only override --ux4g-color-primary/neutral primitives: "${line.trim()}"`);
+    }
+  } else if (f.endsWith('.css')) {
     const body = src.replace(/\/\*[\s\S]*?\*\//g, '');
     for (const m of body.matchAll(/#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/g)) errors.push(`${rel}: hard-coded colour "${m[0]}" (use a --ux4g-* token)`);
     for (const m of body.matchAll(/font-size:\s*[0-9.]+px/g)) errors.push(`${rel}: px font size "${m[0]}" (use a --ux4g-fs-* token)`);

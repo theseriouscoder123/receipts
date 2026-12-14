@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { State } from './core/ledger';
 import { LANGS, translate, type Lang } from './i18n';
 import { AppContext, ROUTES, clearState, loadState, saveState, type Ctx, type Route } from './store';
-import { Alert, Icon } from './ui';
+import { Icon } from './ui';
 import Home from './views/Home';
 import Issue from './views/Issue';
 import Verify from './views/Verify';
@@ -196,8 +196,11 @@ export default function App() {
             </ul>
           </div>
         </nav>
-        <div className="ux4g-container ux4g-mt-s">
-          <Alert kind="info">{t('notice')}</Alert>
+        <div className="r-notice">
+          <p className="ux4g-container ux4g-body-s-default ux4g-d-flex ux4g-ai-center ux4g-gap-xs">
+            <Icon name="science" className="r-icon-20" />
+            {t('notice')}
+          </p>
         </div>
       </header>
 
@@ -205,7 +208,7 @@ export default function App() {
         <View />
       </main>
 
-      <footer className="ux4g-footer-wrapper ux4g-footer-primary">
+      <footer className="ux4g-footer-wrapper ux4g-footer-dark">
         <div className="ux4g-footer-row ux4g-container">
           <div className="ux4g-row">
             <div className="ux4g-col-12 ux4g-md-col-7">

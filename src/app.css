@@ -7,7 +7,7 @@
 
 @layer app {
   body {
-    background-color: var(--ux4g-bg-neutral-subtle);
+    background-color: var(--ux4g-bg-neutral);
     color: var(--ux4g-text-neutral-primary);
     font-family: var(--ux4g-font-family-base);
     line-height: 1.5;
@@ -22,7 +22,78 @@
   .r-header {
     background-color: var(--ux4g-bg-neutral-elevated);
     border-bottom: var(--ux4g-border-width-sm) solid var(--ux4g-border-color-neutral-subtle);
-    padding-bottom: var(--ux4g-padding-s);
+  }
+  .r-notice {
+    background-color: var(--ux4g-bg-neutral-soft);
+    border-top: var(--ux4g-border-width-sm) solid var(--ux4g-border-color-neutral-subtle);
+    color: var(--ux4g-text-neutral-secondary);
+    padding-block: var(--ux4g-padding-xs);
+  }
+  .r-notice .ux4g-icon-outlined {
+    color: var(--ux4g-text-neutral-secondary);
+  }
+
+  /* Cards sit on the light page background with a hairline border and soft lift */
+  .r-main .ux4g-card {
+    background-color: var(--ux4g-bg-neutral-elevated);
+    border: var(--ux4g-border-width-sm) solid var(--ux4g-border-color-neutral-subtle);
+    box-shadow: var(--ux4g-shadow-l1);
+    border-radius: var(--ux4g-radius-lg);
+  }
+  .r-main .ux4g-card-body {
+    padding: var(--ux4g-padding-l);
+  }
+
+  .r-hero {
+    background-color: var(--ux4g-bg-neutral-elevated);
+    border: var(--ux4g-border-width-sm) solid var(--ux4g-border-color-neutral-subtle);
+    border-radius: var(--ux4g-radius-xl);
+    padding: var(--ux4g-padding-2xl);
+    box-shadow: var(--ux4g-shadow-l1);
+  }
+  .r-eyebrow {
+    color: var(--ux4g-text-brand-primary-default);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .r-hero-art {
+    display: block;
+    width: 100%;
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+  .r-art-card { fill: var(--ux4g-bg-neutral-elevated); stroke: var(--ux4g-border-color-neutral-default); stroke-width: 2; }
+  .r-art-head { fill: var(--ux4g-bg-primary-strong); }
+  .r-art-line { fill: var(--ux4g-bg-neutral-subtle); }
+  .r-art-line-strong { fill: var(--ux4g-text-neutral-tertiary); }
+  .r-art-qr { fill: var(--ux4g-text-neutral-primary); }
+  .r-art-seal { fill: var(--ux4g-bg-success-strong); }
+  .r-art-tick { fill: none; stroke: var(--ux4g-text-white); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .r-art-node { fill: var(--ux4g-bg-primary-soft); stroke: var(--ux4g-bg-primary-strong); stroke-width: 2; }
+  .r-art-node-hit { fill: var(--ux4g-bg-success-strong); }
+  .r-art-edge { stroke: var(--ux4g-border-color-neutral-strong); stroke-width: 2; }
+
+  .r-verdict {
+    border-radius: var(--ux4g-radius-lg);
+    padding: var(--ux4g-padding-l);
+    border: var(--ux4g-border-width-md) solid var(--ux4g-border-color-success-default);
+    background-color: var(--ux4g-bg-success-soft);
+  }
+  .r-verdict.r-fail {
+    border-color: var(--ux4g-border-color-error-default);
+    background-color: var(--ux4g-bg-error-soft);
+  }
+  .r-verdict .ux4g-icon-outlined.r-icon-48 {
+    font-size: var(--ux4g-fs-48);
+    width: var(--ux4g-fs-48);
+    height: var(--ux4g-fs-48);
+  }
+  .r-check-row {
+    padding-block: var(--ux4g-padding-xs);
+    border-bottom: var(--ux4g-border-width-sm) solid var(--ux4g-border-color-neutral-subtle);
+  }
+  .r-check-row:last-child {
+    border-bottom: 0;
   }
 
   .r-main {
@@ -154,6 +225,9 @@
     margin-bottom: var(--ux4g-space-4);
   }
 
+  .r-checklist.r-checklist-tight {
+    gap: 0;
+  }
   .r-checklist,
   .r-bullets {
     display: grid;

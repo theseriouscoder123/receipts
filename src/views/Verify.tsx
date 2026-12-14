@@ -23,7 +23,7 @@ async function readQr(file: File): Promise<string | null> {
 
 export default function Verify() {
   const { t, state, handoff, clearHandoff } = useApp();
-  const [mode, setMode] = useState<Mode>('paste');
+  const [mode, setMode] = useState<Mode>('scan');
   const [text, setText] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{ receipt: Receipt; ok: boolean; checks: Check[] } | null>(null);
@@ -72,7 +72,7 @@ export default function Verify() {
             <div className="ux4g-card-body">
               <div className="ux4g-tab ux4g-tab-underline ux4g-tab-m">
                 <ul className="ux4g-tab-list" role="tablist">
-                  {(['paste', 'scan'] as Mode[]).map((m) => (
+                  {(['scan', 'paste'] as Mode[]).map((m) => (
                     <li
                       key={m}
                       role="tab"
@@ -164,27 +164,32 @@ export default function Verify() {
           {error && <Alert kind="error" live title={error} />}
           {result && (
             <div className="ux4g-grid ux4g-gap-m">
-              <Alert
-                kind={result.ok ? 'success' : 'error'}
-                live
-                title={result.ok ? t('verify.okTitle') : t('verify.failTitle')}
-              >
-                {result.ok ? t('verify.okText', { rid: result.receipt.rec.rid, size: result.receipt.cp.size }) : t('verify.failText')}
-              </Alert>
+              <section className={`r-verdict ux4g-d-flex ux4g-gap-m ux4g-ai-center ${result.ok ? '' : 'r-fail'}`} role="status" aria-label={t('verify.verdict')}>
+                <Icon name={result.ok ? 'verified' : 'gpp_bad'} className={`r-icon-48 ${result.ok ? 'ux4g-text-success' : 'ux4g-text-error'}`} />
+                <div>
+                  <h2 className="ux4g-heading-m-strong ux4g-text-neutral-primary">{result.ok ? t('verify.okTitle') : t('verify.failTitle')}</h2>
+                  <p className="ux4g-body-m-default ux4g-text-neutral-secondary ux4g-mt-2xs">
+                    {result.ok ? t('verify.okText', { rid: result.receipt.rec.rid, size: result.receipt.cp.size }) : t('verify.failText')}
+                  </p>
+                  <p className="ux4g-label-m-strong ux4g-text-neutral-primary ux4g-mt-xs">
+                    {result.receipt.rec.rid} · v{result.receipt.rec.ver} · {result.checks.filter((c) => c.ok).length}/{result.checks.length}
+                  </p>
+                </div>
+              </section>
 
               <section className="ux4g-card ux4g-card-outline ux4g-card-vertical" aria-labelledby="checks-title">
                 <div className="ux4g-card-body">
                   <h2 id="checks-title" className="ux4g-heading-s-strong ux4g-mb-s">
                     {t('verify.checks')}
                   </h2>
-                  <ul className="r-checklist">
+                  <ul className="r-checklist r-checklist-tight">
                     {result.checks.map((c) => {
                       const state = c.ok ? 'ok' : c.warn ? 'warn' : 'fail';
                       const icon = { ok: 'check_circle', warn: 'warning', fail: 'cancel' }[state];
                       const color = { ok: 'ux4g-text-success', warn: 'ux4g-text-warning', fail: 'ux4g-text-error' }[state];
                       const word = t(`chk.${state === 'ok' ? 'pass' : state}`);
                       return (
-                        <li key={c.id} className="ux4g-d-flex ux4g-gap-s ux4g-ai-start">
+                        <li key={c.id} className="ux4g-d-flex ux4g-gap-s ux4g-ai-center r-check-row">
                           <Icon name={icon} className={`${color} r-icon-24`} label={word} />
                           <span className="ux4g-body-m-default">{t(`check.${c.id}`, c.detail)}</span>
                         </li>

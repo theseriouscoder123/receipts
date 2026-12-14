@@ -1,0 +1,38 @@
+/*
+ * Receipts theme for UX4G (Theme Craft approach): load AFTER the UX4G stylesheet.
+ * Only primitive palette tokens are overridden; every semantic token and component
+ * keeps its UX4G mapping, so light and dark modes and contrast pairs stay intact.
+ *
+ * Primary: a trust blue in place of the default violet.
+ *   primary-600 #1f4bb8 on white = 7.6:1 (WCAG AAA for body text).
+ * Neutral: cool greys, same lightness steps as UX4G's defaults.
+ *   neutral-700 #364152 on white = 10.3:1; neutral-600 #4b5565 on neutral-50 = 7.1:1;
+ *   neutral-500 #667085 (tertiary text) on white = 5.0:1, still AA.
+ */
+@layer ux4g-tokens {
+  :root {
+    --ux4g-color-primary-50: #eef3ff;
+    --ux4g-color-primary-100: #dbe6ff;
+    --ux4g-color-primary-200: #bccfff;
+    --ux4g-color-primary-300: #8fb0ff;
+    --ux4g-color-primary-400: #5c88f2;
+    --ux4g-color-primary-500: #3566db;
+    --ux4g-color-primary-600: #1f4bb8;
+    --ux4g-color-primary-700: #1a3e96;
+    --ux4g-color-primary-800: #163377;
+    --ux4g-color-primary-900: #11285c;
+    --ux4g-color-primary-950: #0a1a3d;
+
+    --ux4g-color-neutral-50: #f7f9fc;
+    --ux4g-color-neutral-100: #eff2f7;
+    --ux4g-color-neutral-200: #e2e7ef;
+    --ux4g-color-neutral-300: #cfd6e2;
+    --ux4g-color-neutral-400: #9aa4b5;
+    --ux4g-color-neutral-500: #667085;
+    --ux4g-color-neutral-600: #4b5565;
+    --ux4g-color-neutral-700: #364152;
+    --ux4g-color-neutral-800: #202939;
+    --ux4g-color-neutral-900: #121926;
+    --ux4g-color-neutral-950: #0b111c;
+  }
+}

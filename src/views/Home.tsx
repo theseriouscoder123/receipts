@@ -19,6 +19,41 @@ const CARDS: { route: Route; icon: string }[] = [
   { route: 'lab', icon: 'science' },
 ];
 
+/** Decorative: a receipt with its QR code, a verified seal and the Merkle path it proves. */
+function HeroArt() {
+  const qr = [
+    '1110111', '1000101', '1011101', '1010001', '1011101', '1000101', '1110111',
+  ];
+  return (
+    <svg className="r-hero-art" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
+      <rect className="r-art-card" x="30" y="20" width="200" height="250" rx="14" />
+      <rect className="r-art-head" x="30" y="20" width="200" height="44" rx="14" />
+      <rect className="r-art-head" x="30" y="44" width="200" height="20" />
+      <rect className="r-art-line" x="50" y="34" width="90" height="10" rx="5" opacity="0.6" />
+      <rect className="r-art-line-strong" x="50" y="84" width="120" height="10" rx="5" />
+      <rect className="r-art-line" x="50" y="104" width="160" height="8" rx="4" />
+      <rect className="r-art-line" x="50" y="120" width="140" height="8" rx="4" />
+      <rect className="r-art-line" x="50" y="136" width="150" height="8" rx="4" />
+      {qr.map((row, y) =>
+        row.split('').map((c, x) => (c === '1' ? <rect key={`${x}-${y}`} className="r-art-qr" x={50 + x * 11} y={162 + y * 11} width="10" height="10" rx="1.5" /> : null)),
+      )}
+      <rect className="r-art-line" x="140" y="170" width="70" height="8" rx="4" />
+      <rect className="r-art-line" x="140" y="186" width="56" height="8" rx="4" />
+      <circle className="r-art-seal" cx="214" cy="236" r="30" />
+      <path className="r-art-tick" d="M200 236l10 10 18-19" />
+      <line className="r-art-edge" x1="282" y1="60" x2="258" y2="100" />
+      <line className="r-art-edge" x1="282" y1="60" x2="306" y2="100" />
+      <line className="r-art-edge" x1="258" y1="100" x2="246" y2="140" />
+      <line className="r-art-edge" x1="258" y1="100" x2="270" y2="140" />
+      <circle className="r-art-node" cx="282" cy="60" r="11" />
+      <circle className="r-art-node" cx="258" cy="100" r="10" />
+      <circle className="r-art-node" cx="306" cy="100" r="10" />
+      <circle className="r-art-node" cx="246" cy="140" r="9" />
+      <circle className="r-art-node-hit" cx="270" cy="140" r="9" />
+    </svg>
+  );
+}
+
 export default function Home() {
   const { t, state, go, locale } = useApp();
   const latest = latestCheckpoint(state);
@@ -27,8 +62,9 @@ export default function Home() {
 
   return (
     <>
-      <section className="ux4g-row ux4g-ai-center ux4g-mb-xl" aria-labelledby="home-title">
-        <div className="ux4g-col-12 ux4g-lg-col-8">
+      <section className="ux4g-row ux4g-ai-center ux4g-mb-xl r-hero" aria-labelledby="home-title">
+        <div className="ux4g-col-12 ux4g-lg-col-7">
+          <p className="ux4g-label-m-strong r-eyebrow ux4g-mb-xs">{t('home.eyebrow')}</p>
           <h1 id="home-title" className="ux4g-heading-2xl-strong ux4g-text-neutral-primary">
             {t('home.title')}
           </h1>
@@ -41,6 +77,9 @@ export default function Home() {
               <Icon name="verified" /> {t('home.ctaVerify')}
             </button>
           </div>
+        </div>
+        <div className="ux4g-col-12 ux4g-lg-col-5 ux4g-mt-l">
+          <HeroArt />
         </div>
       </section>
 

@@ -227,10 +227,10 @@ export default function Issue() {
                       <StatusTag status={r.status} />
                     </td>
                     <td>
-                      <div className="ux4g-d-flex ux4g-gap-2xs">
+                      <div className="ux4g-d-flex ux4g-ai-center ux4g-gap-2xs">
                         <button
                           type="button"
-                          className="ux4g-btn-text-primary ux4g-btn-s"
+                          className="ux4g-btn-tonal-primary ux4g-btn-s ux4g-text-nowrap"
                           disabled={r.leaf === null}
                           onClick={() => {
                             setDone(null);
@@ -239,23 +239,33 @@ export default function Issue() {
                         >
                           <Icon name="qr_code_2" /> {t('issue.receipt')}
                         </button>
-                        <button type="button" className="ux4g-btn-text-primary ux4g-btn-s" onClick={() => setPanel({ kind: 'history', rid: r.rid })}>
-                          <Icon name="timeline" /> {t('issue.history')}
+                        <button
+                          type="button"
+                          className="ux4g-icon-btn ux4g-icon-btn-text-primary ux4g-icon-btn-s"
+                          aria-label={`${t('issue.history')}: ${r.rid}`}
+                          title={t('issue.history')}
+                          onClick={() => setPanel({ kind: 'history', rid: r.rid })}
+                        >
+                          <Icon name="timeline" />
                         </button>
                         <button
                           type="button"
-                          className="ux4g-btn-text-primary ux4g-btn-s"
+                          className="ux4g-icon-btn ux4g-icon-btn-text-primary ux4g-icon-btn-s"
+                          aria-label={`${t('issue.correct')}: ${r.rid}`}
+                          title={t('issue.correct')}
                           disabled={r.status !== 'active' || r.leaf === null}
                           onClick={() => {
                             setDraft({ ...r.fields });
                             setPanel({ kind: 'correct', rid: r.rid });
                           }}
                         >
-                          <Icon name="edit" /> {t('issue.correct')}
+                          <Icon name="edit" />
                         </button>
                         <button
                           type="button"
-                          className="ux4g-btn-text-danger ux4g-btn-s"
+                          className="ux4g-icon-btn ux4g-icon-btn-text-primary ux4g-icon-btn-s"
+                          aria-label={`${t('issue.revoke')}: ${r.rid}`}
+                          title={t('issue.revoke')}
                           disabled={r.status !== 'active' || r.leaf === null}
                           onClick={() => {
                             if (!window.confirm(t('issue.confirmRevoke', { rid: r.rid }))) return;
@@ -263,7 +273,7 @@ export default function Issue() {
                             setPanel({ kind: 'history', rid: r.rid });
                           }}
                         >
-                          <Icon name="block" /> {t('issue.revoke')}
+                          <Icon name="block" className="ux4g-text-error" />
                         </button>
                       </div>
                     </td>

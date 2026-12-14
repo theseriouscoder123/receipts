@@ -8,6 +8,8 @@ export const LANGS: { id: Lang; label: string; locale: string }[] = [
 type Dict = Record<string, string>;
 
 const en: Dict = {
+  'home.eyebrow': 'Glass Wall · GW-4 prototype',
+  'verify.verdict': 'Result',
   'issue.empty': 'Issue a record, or pick one from the table below, to see its receipt and QR code here.',
   'verify.empty': 'Paste a receipt or scan its QR code to see each check.',
   'col.status': 'Status',
@@ -208,6 +210,8 @@ const en: Dict = {
 };
 
 const hi: Dict = {
+  'home.eyebrow': 'ग्लास वॉल · GW-4 प्रोटोटाइप',
+  'verify.verdict': 'परिणाम',
   'issue.empty': 'रसीद और QR कोड यहाँ देखने के लिए रिकॉर्ड जारी करें, या नीचे की तालिका से कोई रिकॉर्ड चुनें।',
   'verify.empty': 'हर जाँच देखने के लिए रसीद चिपकाएँ या उसका QR कोड स्कैन करें।',
   'col.status': 'स्थिति',
@@ -408,6 +412,8 @@ const hi: Dict = {
 };
 
 const mr: Dict = {
+  'home.eyebrow': 'ग्लास वॉल · GW-4 प्रोटोटाइप',
+  'verify.verdict': 'निकाल',
   'issue.empty': 'पावती आणि QR कोड इथे पाहण्यासाठी रेकॉर्ड जारी करा, किंवा खालील तक्त्यातून एखादा रेकॉर्ड निवडा.',
   'verify.empty': 'प्रत्येक तपासणी पाहण्यासाठी पावती चिकटवा किंवा तिचा QR कोड स्कॅन करा.',
   'col.status': 'स्थिती',
